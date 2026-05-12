@@ -1,22 +1,24 @@
 ﻿
-using CloudGames.Notifications.Application.IntegrationEvents.Purchases;
+
+
+using CloudGames.Notifications.Application.UseCases;
+using FIAP.Messages;
 using MassTransit;
 
 namespace CloudGames_Notifications_Function.Consumers
 {
-    public class PurchaseCreatedConsumer : IConsumer<PurchaseCreatedIntegrationEvent>
+    public class PurchaseCreatedConsumer : IConsumer<PaymentProcessedEvent>
     {
-        public async Task Consume(ConsumeContext<PurchaseCreatedIntegrationEvent> context)
-        {
-            Console.WriteLine("====================================");
-            Console.WriteLine("EVENTO RECEBIDO VIA RABBITMQ");
-            Console.WriteLine($"Usuário: {context.Message.Email}");
-            Console.WriteLine($"Status: {context.Message.Status}");
-            Console.WriteLine($"Price: {context.Message.Price}");
-            Console.WriteLine($"GameId: {context.Message.GameId}");
-            Console.WriteLine("====================================");
+        private readonly SendPurchaseConfirmationEmailUseCase _useCase;
 
-            await Task.CompletedTask;
+        public PurchaseCreatedConsumer(SendPurchaseConfirmationEmailUseCase useCase)
+        {
+            _useCase = useCase;
+        }
+
+        public async Task Consume(ConsumeContext<PaymentProcessedEvent> context)
+        {
+            await _useCase.ExecuteAsync(context.Message.Email,context.Message.Price,context.Message.Status);
         }
     }
 }

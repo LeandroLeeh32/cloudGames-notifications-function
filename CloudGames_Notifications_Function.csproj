@@ -21,4 +21,9 @@
     <PackageReference Include="Microsoft.Azure.WebJobs.Extensions.RabbitMQ" Version="2.1.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\fiap-segunda-fase\Notification\CloudGames.Notifications.Application\CloudGames.Notifications.Application.csproj" />
+    <ProjectReference Include="..\fiap-segunda-fase\Notification\CloudGames.Notifications.Infrastructure\CloudGames.Notifications.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -14,9 +14,7 @@ namespace CloudGames_Notifications_Function.Functions
             [HttpTrigger(AuthorizationLevel.Anonymous, "get")] HttpRequestData req)
         {
             var response = req.CreateResponse(HttpStatusCode.OK);
-
             response.WriteString("CloudGames Notifications Function Running");
-
             return response;
         }
     }
